@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thomas Durand — Coach Sportif à Lyon</title>
+  <meta name="description" content="Coach sportif certifié à Lyon. Programmes personnalisés, perte de poids, prise de masse, remise en forme. Séances en salle ou en plein air." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #FF5C2B;
+      --orange-dark: #E04A1F;
+      --dark: #0F0F0F;
+      --dark-2: #1A1A1A;
+      --dark-3: #252525;
+      --grey: #888;
+      --light: #F5F5F5;
+      --white: #FFFFFF;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(15,15,15,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: -.5px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--orange); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--orange-dark); }
+
+    .btn-outline {
+      border: 2px solid var(--orange);
+      color: var(--orange);
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--orange); color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(255,92,43,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,92,43,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 640px; position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(255,92,43,.15);
+      border: 1px solid rgba(255,92,43,.3);
+      color: var(--orange);
+      font-size: .8rem;
+      font-weight: 700;
+      padding: .4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.65);
+      max-width: 500px;
+      margin-bottom: 2.2rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: var(--grey);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-top: .3rem;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 5rem 5%; }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(255,92,43,.15);
+      color: var(--orange);
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: .35rem .9rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -.5px;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,.55);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--dark-2); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--dark-3);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .card:hover {
+      border-color: rgba(255,92,43,.4);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: .7rem;
+    }
+
+    .card p {
+      font-size: .9rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--dark-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-visual-placeholder {
+      font-size: 5rem;
+      opacity: .3;
+    }
+
+    .about-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,92,43,.2);
+      pointer-events: none;
+    }
+
+    .certifs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 2rem;
+    }
+
+    .certif-badge {
+      background: var(--dark-3);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50px;
+      padding: .4rem 1rem;
+      font-size: .8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.7);
+    }
+
+    /* ── TARIFS ── */
+    .pricing { background: var(--dark-2); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pricing-card {
+      background: var(--dark-3);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 2.2rem;
+      position: relative;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .pricing-card:hover { transform: translateY(-4px); }
+
+    .pricing-card.featured {
+      border-color: var(--orange);
+      background: linear-gradient(145deg, rgba(255,92,43,.1), var(--dark-3));
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: var(--white);
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      padding: .3rem .9rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .pricing-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.7);
+      margin-bottom: .7rem;
+    }
+
+    .pricing-price {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .pricing-price span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--grey);
+      letter-spacing: 0;
+    }
+
+    .pricing-desc {
+      font-size: .85rem;
+      color: var(--grey);
+      margin: .7rem 0 1.5rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      margin-bottom: 2rem;
+    }
+
+    .pricing-features li {
+      font-size: .88rem;
+      color: rgba(255,255,255,.7);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testi-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .stars { color: var(--orange); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+    .testi-text {
+      font-size: .92rem;
+      color: rgba(255,255,255,.7);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+    }
+
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--dark-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      border: 2px solid rgba(255,92,43,.3);
+    }
+
+    .testi-name { font-size: .88rem; font-weight: 700; }
+    .testi-info { font-size: .78rem; color: var(--grey); }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--dark-2); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem;
+      background: var(--dark-3);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .contact-item-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+
+    .contact-item-label {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--grey);
+      font-weight: 700;
+      margin-bottom: .2rem;
+    }
+
+    .contact-item-value {
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+
+    .form-group label {
+      font-size: .8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.6);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--dark-3);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      padding: .85rem 1rem;
+      color: var(--white);
+      font-family: inherit;
+      font-size: .92rem;
+      transition: border-color .2s;
+      outline: none;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+    }
+
+    .form-group select option { background: var(--dark-3); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 5%;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p { font-size: .85rem; color: var(--grey); }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: .85rem;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-visual { aspect-ratio: 16/9; }
+      nav .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Thomas<span>.</span>Coach</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#avis">Avis</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Séance découverte</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="hero-content">
+      <div class="hero-badge">📍 Coach certifié · Lyon</div>
+      <h1>Dépasse tes<br/><span>limites</span><br/>avec moi.</h1>
+      <p>
+        Programmes d'entraînement 100 % personnalisés, suivi nutritionnel et coaching motivationnel.
+        En salle, en plein air ou en ligne — à Lyon et sa métropole.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Séance découverte gratuite</a>
+        <a href="#services" class="btn btn-outline">Voir mes services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-number">+150</div>
+          <div class="stat-label">Clients accompagnés</div>
+        </div>
+        <div>
+          <div class="stat-number">8 ans</div>
+          <div class="stat-label">D'expérience</div>
+        </div>
+        <div>
+          <div class="stat-number">97%</div>
+          <div class="stat-label">De satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <div class="section-tag">Ce que je propose</div>
+      <h2 class="section-title">Des programmes<br/>sur mesure pour toi</h2>
+      <p class="section-sub">Chaque parcours est conçu en fonction de tes objectifs, ton niveau et ton rythme de vie.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card">
+        <div class="card-icon">🏋️</div>
+        <h3>Coaching en salle</h3>
+        <p>Séances de musculation, renforcement musculaire et conditionnement physique dans les salles partenaires à Lyon.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌳</div>
+        <h3>Entraînement outdoor</h3>
+        <p>Séances au Parc de la Tête d'Or ou sur les quais du Rhône : cardio, HIIT, circuit training en plein air.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Coaching en ligne</h3>
+        <p>Programme personnalisé, suivi hebdomadaire en visio et ajustements continus, où que tu sois.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🥗</div>
+        <h3>Nutrition</h3>
+        <p>Conseils nutritionnels adaptés à tes objectifs : perte de poids, prise de masse ou rééquilibrage alimentaire.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏃</div>
+        <h3>Préparation physique</h3>
+        <p>Prépare-toi à un trail, un triathlon ou tout autre défi sportif avec un plan d'entraînement progressif.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧘</div>
+        <h3>Remise en forme</h3>
+        <p>Retrouve de l'énergie, améliore ta mobilité et prends soin de toi à ton rythme, sans pression.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-visual-placeholder">💪</div>
+      </div>
+      <div>
+        <div class="section-tag">À propos</div>
+        <h2 class="section-title">Coach certifié &<br/>passionné depuis 2016</h2>
+        <p style="color:rgba(255,255,255,.6); line-height:1.8; margin-bottom:1.2rem;">
+          Bonjour, je suis <strong style="color:#fff;">Thomas Durand</strong>, coach sportif diplômé BPJEPS et certifié NSCA-CPT. Ancien athlète de haut niveau, j'accompagne hommes et femmes de tous âges vers leurs objectifs sportifs et de bien-être à Lyon.
+        </p>
+        <p style="color:rgba(255,255,255,.6); line-height:1.8;">
+          Ma méthode repose sur trois piliers : un entraînement intelligent, une nutrition équilibrée et un état d'esprit de champion. Je n'adapte pas juste un programme — j'adapte mon approche à <em>ta vie</em>.
+        </p>
+        <div class="certifs">
+          <span class="certif-badge">✅ BPJEPS APT</span>
+          <span class="certif-badge">✅ NSCA-CPT</span>
+          <span class="certif-badge">✅ Nutrition sportive</span>
+          <span class="certif-badge">✅ Premiers secours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section class="pricing" id="tarifs">
+    <div class="section-header">
+      <div class="section-tag">Investis en toi</div>
+      <h2 class="section-title">Des tarifs clairs<br/>sans surprise</h2>
+      <p class="section-sub">Première séance découverte offerte. Paiement par CB, virement ou espèces.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Séance unique</div>
+        <div class="pricing-price">70€<span> / séance</span></div>
+        <div class="pricing-desc">Idéal pour tester ou séances ponctuelles</div>
+        <ul class="pricing-features">
+          <li>1h de coaching individuel</li>
+          <li>Bilan initial inclus</li>
+          <li>En salle ou outdoor</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%; text-align:center;">Réserver</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="popular-badge">⭐ Le plus populaire</div>
+        <div class="pricing-name">Pack 10 séances</div>
+        <div class="pricing-price">600€<span> / pack</span></div>
+        <div class="pricing-desc">60€/séance — économise 100€</div>
+        <ul class="pricing-features">
+          <li>10 séances d'1h</li>
+          <li>Programme personnalisé</li>
+          <li>Suivi nutritionnel de base</li>
+          <li>Accès groupe WhatsApp</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="width:100%; text-align:center;">Je démarre</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-name">Suivi mensuel</div>
+        <div class="pricing-price">180€<span> / mois</span></div>
+        <div class="pricing-desc">Coaching en ligne complet</div>
+        <ul class="pricing-features">
+          <li>Programme mensuel évolutif</li>
+          <li>Suivi nutrition personnalisé</li>
+          <li>1 appel visio par semaine</li>
+          <li>Feedback illimité par message</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="width:100%; text-align:center;">En savoir plus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="avis">
+    <div class="section-header">
+      <div class="section-tag">Témoignages</div>
+      <h2 class="section-title">Ce qu'ils disent<br/>de l'expérience</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">« Thomas a complètement transformé ma routine sportive. En 3 mois, j'ai perdu 8 kg et je me sens bien dans ma peau pour la première fois depuis des années. Son suivi est irréprochable. »</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">Camille R.</div>
+            <div class="testi-info">Cliente depuis 1 an · Lyon 6e</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">« Préparation trail du Mont Blanc réussie ! Thomas a su équilibrer intensité et récupération parfaitement. Je lui fais totalement confiance pour mon prochain objectif. »</p>
+        <div class="testi-author">
+          <div class="testi-avatar">🧔</div>
+          <div>
+            <div class="testi-name">Antoine M.</div>
+            <div class="testi-info">Coureur trail · Lyon 3e</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">« Je reprends le sport après une blessure au genou. Thomas est à l'écoute, rigoureux et vraiment expert. Le coaching en ligne est très pratique avec mon emploi du temps chargé. »</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨</div>
+          <div>
+            <div class="testi-name">Julien T.</div>
+            <div class="testi-info">Coaching en ligne · Villeurbanne</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-header">
+      <div class="section-tag">Contacte-moi</div>
+      <h2 class="section-title">Prêt(e) à commencer<br/>l'aventure ?</h2>
+      <p class="section-sub">Première séance découverte 100 % gratuite et sans engagement. Réponds en moins de 24h.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Téléphone</div>
+            <div class="contact-item-value">+33 6 12 34 56 78</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">thomas@coachsportif-lyon.fr</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Zone d'intervention</div>
+            <div class="contact-item-value">Lyon & métropole (Villeurbanne, Bron, Vénissieux…)</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Disponibilités</div>
+            <div class="contact-item-value">Lun–Sam · 6h30 – 20h30</div>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" placeholder="Jean" required />
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Dupont" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jean@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" name="tel" placeholder="06 xx xx xx xx" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="objectif">Mon objectif principal</label>
+          <select id="objectif" name="objectif">
+            <option value="">Sélectionner…</option>
+            <option>Perte de poids</option>
+            <option>Prise de masse musculaire</option>
+            <option>Remise en forme générale</option>
+            <option>Préparation sportive / trail</option>
+            <option>Rééducation / reprise après blessure</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message (optionnel)</label>
+          <textarea id="message" name="message" rows="4" placeholder="Parle-moi de toi, de ton niveau actuel ou de tes questions…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:1rem; font-size:1rem;">
+          Réserver ma séance découverte gratuite →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Thomas Durand — Coach Sportif Lyon. Tous droits réservés.</p>
+    <div class="footer-links">
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = '✅ Message envoyé ! Je te réponds sous 24h.';
+      btn.disabled = true;
+      btn.style.background = '#2a9d5c';
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
